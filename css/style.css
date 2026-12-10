@@ -1,457 +1,747 @@
-function escaparHTML(texto) {
-  const div = document.createElement("div");
-  div.textContent = texto || "";
-  return div.innerHTML;
+:root {
+  --azul-escuro: #0b223e;
+  --azul-principal: #1d4ed8;
+  --azul-hover: #1e40af;
+  --azul-suave: #eff6ff;
+  --dourado: #f59e0b;
+  --dourado-escuro: #b45309;
+  --verde: #15803d;
+  --verde-fundo: #dcfce7;
+  --texto: #1e293b;
+  --texto-suave: #475569;
+  --borda: #e2e8f0;
+  --fundo: #f8fafc;
+  --branco: #ffffff;
+  --sombra: 0 6px 20px rgba(15, 23, 42, 0.06);
 }
 
-const toastEl = document.getElementById("toast");
-function mostrarToast(mensagem) {
-  toastEl.textContent = mensagem;
-  toastEl.classList.add("visivel");
-  setTimeout(() => {
-    toastEl.classList.remove("visivel");
-  }, 3000);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-// 1. MENU MOBILE
-const btnMenu = document.getElementById("btn-menu");
-const menuNav = document.getElementById("menu-nav");
+html {
+  scroll-behavior: smooth;
+}
 
-btnMenu.addEventListener("click", () => {
-  const aberto = menuNav.classList.toggle("aberto");
-  btnMenu.setAttribute("aria-expanded", String(aberto));
-});
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--texto);
+  background-color: var(--fundo);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
 
-menuNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menuNav.classList.remove("aberto");
-    btnMenu.setAttribute("aria-expanded", "false");
-  });
-});
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
 
-// 2. BOTÃO VOLTAR AO TOPO
-const btnTopo = document.getElementById("btn-topo");
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 360) {
-    btnTopo.classList.add("visivel");
-  } else {
-    btnTopo.classList.remove("visivel");
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(11, 34, 62, 0.96);
+  backdrop-filter: blur(8px);
+  color: var(--branco);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+}
+
+.nav-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 68px;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--branco);
+}
+
+.logo-icone { font-size: 1.55rem; }
+.logo strong { display: block; font-size: 0.98rem; line-height: 1.2; }
+.logo small { display: block; font-size: 0.76rem; color: #cbd5e1; }
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.menu a:hover { color: var(--branco); }
+
+.menu a.menu-destaque {
+  background: var(--azul-principal);
+  color: var(--branco);
+  padding: 7px 14px;
+  border-radius: 8px;
+}
+
+.menu a.menu-destaque:hover { background: var(--azul-hover); }
+
+.btn-menu {
+  display: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--branco);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0b223e 0%, #1d4ed8 100%);
+  color: var(--branco);
+  padding: 72px 0 60px;
+  text-align: center;
+}
+
+.hero-conteudo { max-width: 880px; }
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  margin-bottom: 18px;
+}
+
+.hero h1 { font-size: 2.45rem; line-height: 1.18; margin-bottom: 16px; }
+
+.hero p {
+  font-size: 1.05rem;
+  color: #e2e8f0;
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+
+.hero-botoes {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 42px;
+}
+
+.hero-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  text-align: left;
+}
+
+.indicador {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.indicador strong { display: block; font-size: 1rem; color: var(--branco); }
+.indicador span { font-size: 0.84rem; color: #dbeafe; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.94rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.2s, opacity 0.2s;
+}
+
+.btn:hover { transform: translateY(-1px); opacity: 0.95; }
+.btn-claro { background: var(--branco); color: var(--azul-escuro); }
+.btn-alerta { background: var(--dourado); color: #1e293b; }
+.btn-contorno { background: transparent; color: var(--branco); border: 1.5px solid rgba(255, 255, 255, 0.7); }
+.btn-primario { background: var(--azul-principal); color: var(--branco); width: 100%; text-align: center; }
+.btn-primario:hover { background: var(--azul-hover); }
+
+.btn-mapa {
+  margin-top: 18px;
+  background: var(--azul-suave);
+  color: var(--azul-principal);
+  border: 1px solid #bfdbfe;
+  width: 100%;
+  text-align: center;
+}
+
+.secao { padding: 68px 0; }
+
+.secao-alternada {
+  background: var(--branco);
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+.secao-bullying {
+  background: #fffbeb;
+  border-top: 1px solid #fde68a;
+  border-bottom: 1px solid #fde68a;
+}
+
+.titulo-secao { text-align: center; max-width: 700px; margin: 0 auto 40px; }
+
+.tag-secao,
+.tag-alerta {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.tag-secao { background: var(--azul-suave); color: var(--azul-principal); }
+.tag-alerta { background: #fde68a; color: var(--dourado-escuro); }
+.titulo-secao h2 { font-size: 2rem; color: var(--azul-escuro); margin-bottom: 8px; }
+.titulo-secao p { color: var(--texto-suave); }
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--sombra);
+}
+
+.historia-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 44px;
+}
+
+.historia-texto h3,
+.linha-tempo h3 { font-size: 1.25rem; color: var(--azul-escuro); margin-bottom: 14px; }
+.historia-texto p { color: var(--texto-suave); margin-bottom: 14px; font-size: 0.96rem; }
+
+.mvv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.mvv-item {
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.mvv-item h4 { font-size: 0.95rem; color: var(--azul-escuro); margin-bottom: 6px; }
+.mvv-item p { font-size: 0.85rem; margin-bottom: 0; }
+
+.timeline { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.timeline li { display: flex; gap: 14px; align-items: flex-start; }
+
+.timeline-ponto {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--azul-principal);
+  color: var(--branco);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline strong { display: block; color: var(--azul-escuro); font-size: 0.96rem; }
+.timeline p { font-size: 0.88rem; color: var(--texto-suave); }
+
+.subtitulo-galeria { text-align: center; margin-bottom: 22px; }
+.subtitulo-galeria h3 { font-size: 1.35rem; color: var(--azul-escuro); }
+.subtitulo-galeria p { color: var(--texto-suave); font-size: 0.94rem; }
+
+.grid-fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.card-foto {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.card-foto img { width: 100%; height: 210px; object-fit: cover; display: block; }
+
+.foto-fallback {
+  display: none;
+  height: 210px;
+  background: linear-gradient(135deg, #e2e8f0, #f1f5f9);
+  color: var(--texto-suave);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  gap: 4px;
+}
+
+.foto-fallback span { font-size: 1.8rem; }
+
+.card-foto figcaption {
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--azul-escuro);
+  text-align: center;
+}
+
+.grid-projetos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card-projeto {
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-projeto:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
+.projeto-topo { display: flex; justify-content: space-between; align-items: center; }
+.projeto-icone { font-size: 1.7rem; }
+
+.projeto-tag {
+  background: var(--azul-suave);
+  color: var(--azul-principal);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.card-projeto h3 { font-size: 1.08rem; color: var(--azul-escuro); }
+.card-projeto p { font-size: 0.9rem; color: var(--texto-suave); }
+
+.projeto-rodape {
+  padding-top: 10px;
+  border-top: 1px solid var(--borda);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--azul-principal);
+}
+
+.filtros-centro {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.btn-filtro,
+.btn-turma {
+  background: var(--branco);
+  color: var(--texto-suave);
+  border: 1px solid var(--borda);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-filtro.ativo,
+.btn-filtro:hover,
+.btn-turma.ativo,
+.btn-turma:hover {
+  background: var(--azul-principal);
+  color: var(--branco);
+  border-color: var(--azul-principal);
+}
+
+.tabela-wrapper {
+  overflow-x: auto;
+  padding: 20px;
+}
+
+.titulo-turma {
+  font-size: 1.1rem;
+  color: var(--azul-escuro);
+  margin-bottom: 14px;
+}
+
+.tabela-horarios {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.tabela-horarios th,
+.tabela-horarios td {
+  border: 1px solid var(--borda);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.tabela-horarios th {
+  background: var(--azul-escuro);
+  color: var(--branco);
+  font-weight: 600;
+}
+
+.tabela-horarios td:first-child {
+  font-weight: 700;
+  color: var(--azul-escuro);
+  background: var(--azul-suave);
+  white-space: nowrap;
+}
+
+.tabela-horarios tr.linha-intervalo td {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 700;
+}
+
+.aviso-horario {
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--texto-suave);
+  margin-top: 12px;
+}
+
+.grid-noticias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card-noticia {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.noticia-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.noticia-cat {
+  background: var(--azul-suave);
+  color: var(--azul-principal);
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.card-noticia h3 { font-size: 1.06rem; color: var(--azul-escuro); }
+.card-noticia p { font-size: 0.9rem; color: var(--texto-suave); }
+
+.btn-noticia {
+  background: var(--azul-suave);
+  color: var(--azul-principal);
+  border: 1px solid #bfdbfe;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.btn-noticia:hover { background: var(--azul-principal); color: var(--branco); }
+
+.barra-biblioteca {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.contador-livros { font-size: 0.88rem; color: var(--texto-suave); margin-bottom: 20px; }
+
+.grid-livros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 18px;
+}
+
+.card-livro {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tag-livro {
+  display: inline-block;
+  background: var(--azul-suave);
+  color: var(--azul-principal);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.card-livro h3 { font-size: 1.05rem; color: var(--azul-escuro); margin-bottom: 4px; }
+.autor-livro { font-size: 0.84rem; color: var(--texto-suave); margin-bottom: 8px; }
+.desc-livro { font-size: 0.88rem; color: var(--texto); }
+
+.layout-bullying,
+.layout-contato {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.coluna-info-bullying { display: flex; flex-direction: column; gap: 16px; }
+
+.card-bullying {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-left: 5px solid var(--dourado);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--sombra);
+}
+
+.card-bullying h3 { color: var(--dourado-escuro); font-size: 1.05rem; margin-bottom: 6px; }
+.card-bullying p { font-size: 0.92rem; color: var(--texto-suave); }
+.subtexto { font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 16px; }
+.campo { margin-bottom: 14px; }
+.campo-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; color: var(--texto); }
+.checkbox-linha { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; cursor: pointer; }
+.checkbox-linha input { width: auto; }
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background: #f8fafc;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--azul-principal);
+  background: var(--branco);
+}
+
+.box-sucesso {
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--verde-fundo);
+  color: #14532d;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.lista-contato {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.lista-contato li strong { display: block; color: var(--azul-escuro); font-size: 0.92rem; }
+.lista-contato li span { font-size: 0.92rem; color: var(--texto-suave); }
+
+.rodape {
+  background: var(--azul-escuro);
+  color: #cbd5e1;
+  padding: 36px 0;
+  text-align: center;
+}
+
+.rodape-conteudo { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.rodape h4 { color: var(--branco); font-size: 1.1rem; margin-bottom: 4px; }
+.rodape-links { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.rodape-links a { color: #93c5fd; text-decoration: none; font-size: 0.88rem; }
+.rodape-links a:hover { text-decoration: underline; }
+.creditos { font-size: 0.85rem; color: #94a3b8; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 34, 62, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.modal.aberto { display: flex; }
+
+.modal-conteudo {
+  background: var(--branco);
+  max-width: 560px;
+  width: 100%;
+  border-radius: 14px;
+  padding: 28px;
+  position: relative;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.btn-fechar {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: #f1f5f9;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tag-modal {
+  display: inline-block;
+  background: var(--azul-suave);
+  color: var(--azul-principal);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.modal-conteudo h3 { font-size: 1.35rem; color: var(--azul-escuro); margin: 8px 0 4px; }
+.modal-meta { font-size: 0.88rem; color: var(--texto-suave); margin-bottom: 14px; }
+.modal-corpo { font-size: 0.95rem; color: var(--texto); margin-bottom: 20px; white-space: pre-line; }
+
+.btn-topo {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--azul-principal);
+  color: var(--branco);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 900;
+}
+
+.btn-topo.visivel { opacity: 1; pointer-events: auto; }
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  background: var(--azul-escuro);
+  color: var(--branco);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 2100;
+}
+
+.toast.visivel { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 960px) {
+  .btn-menu { display: block; }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--azul-escuro);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 20px 22px;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
-});
 
-btnTopo.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-// 3. MODAL DE LEITURA (NOTÍCIAS E BIBLIOTECA)
-const modalGeral = document.getElementById("modal-geral");
-const fecharModalBtn = document.getElementById("fechar-modal");
-const modalTag = document.getElementById("modal-tag");
-const modalTitulo = document.getElementById("modal-titulo");
-const modalMeta = document.getElementById("modal-meta");
-const modalCorpo = document.getElementById("modal-corpo");
-const modalLinkWrapper = document.getElementById("modal-link-wrapper");
-const modalLink = document.getElementById("modal-link");
-
-function abrirModal({ tag, titulo, meta, corpo, link }) {
-  modalTag.textContent = tag;
-  modalTitulo.textContent = titulo;
-  modalMeta.textContent = meta;
-  modalCorpo.textContent = corpo;
-
-  if (link) {
-    modalLink.href = link;
-    modalLinkWrapper.style.display = "block";
-  } else {
-    modalLinkWrapper.style.display = "none";
-  }
-
-  modalGeral.classList.add("aberto");
-  modalGeral.setAttribute("aria-hidden", "false");
+  .menu.aberto { display: flex; }
+  .menu a { padding: 8px 4px; }
+  .hero-indicadores { grid-template-columns: repeat(2, 1fr); }
+  .historia-grid, .layout-bullying, .layout-contato { grid-template-columns: 1fr; }
 }
 
-function fecharModal() {
-  modalGeral.classList.remove("aberto");
-  modalGeral.setAttribute("aria-hidden", "true");
+@media (max-width: 600px) {
+  .hero { padding: 52px 0 44px; }
+  .hero h1 { font-size: 1.85rem; }
+  .hero-indicadores, .mvv-grid, .barra-biblioteca, .campo-duplo { grid-template-columns: 1fr; }
+  .secao { padding: 48px 0; }
+  .titulo-secao h2 { font-size: 1.6rem; }
 }
 
-fecharModalBtn.addEventListener("click", fecharModal);
-modalGeral.addEventListener("click", (e) => {
-  if (e.target === modalGeral) fecharModal();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") fecharModal();
-});
-
-// 4. HORÁRIO DAS AULAS
-const HORARIOS_TURMAS = {
-  "1ano": {
-    titulo: "1º Ano — Ensino Médio + Técnico em Desenvolvimento de Sistemas",
-    linhas: [
-      ["07h30 - 08h20", "Português", "Matemática", "Lógica de Prog.", "História", "Inglês"],
-      ["08h20 - 09h10", "Português", "Matemática", "Lógica de Prog.", "Geografia", "Biologia"],
-      ["09h10 - 09h30", "Intervalo", "Intervalo", "Intervalo", "Intervalo", "Intervalo"],
-      ["09h30 - 10h20", "Física", "Química", "HTML e CSS", "Biologia", "Matemática"],
-      ["10h20 - 11h10", "Artes", "Sociologia", "HTML e CSS", "Filosofia", "Ed. Física"],
-      ["11h10 - 13h00", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso"],
-      ["13h00 - 14h40", "Sistemas Operac.", "Redação", "Projeto de Vida", "Banco de Dados", "Eletiva"],
-      ["14h40 - 16h20", "Informática Básica", "Estudo Orientado", "Prática de Lab.", "Estudo Orientado", "Clube Juvenil"]
-    ]
-  },
-  "2ano": {
-    titulo: "2º Ano — Ensino Médio + Técnico em Desenvolvimento de Sistemas",
-    linhas: [
-      ["07h30 - 08h20", "Matemática", "Português", "JavaScript", "Física", "Química"],
-      ["08h20 - 09h10", "Matemática", "Redação", "JavaScript", "História", "Geografia"],
-      ["09h10 - 09h30", "Intervalo", "Intervalo", "Intervalo", "Intervalo", "Intervalo"],
-      ["09h30 - 10h20", "Banco de Dados", "Biologia", "Desenv. Web", "Inglês", "Português"],
-      ["10h20 - 11h10", "Banco de Dados", "Filosofia", "Desenv. Web", "Sociologia", "Ed. Física"],
-      ["11h10 - 13h00", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso"],
-      ["13h00 - 14h40", "Eng. de Software", "Prática de Lab.", "Projeto Integrador", "Matemática ENEM", "Eletiva"],
-      ["14h40 - 16h20", "Estudo Orientado", "Projeto Integrador", "Redes de Comp.", "Redação ENEM", "Clube Juvenil"]
-    ]
-  },
-  "3ano": {
-    titulo: "3º Ano — Ensino Médio + Técnico em Desenvolvimento de Sistemas",
-    linhas: [
-      ["07h30 - 08h20", "Português / ENEM", "Matemática / ENEM", "Projeto Integrador", "Química", "Física"],
-      ["08h20 - 09h10", "Redação Nota 1000", "Matemática / ENEM", "Projeto Integrador", "Biologia", "História"],
-      ["09h10 - 09h30", "Intervalo", "Intervalo", "Intervalo", "Intervalo", "Intervalo"],
-      ["09h30 - 10h20", "Programação Web", "Geografia", "APIs e Nuvem", "Inglês", "Sociologia"],
-      ["10h20 - 11h10", "Programação Web", "Filosofia", "GitHub e Deploy", "Ed. Física", "Revisão ENEM"],
-      ["11h10 - 13h00", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso"],
-      ["13h00 - 14h40", "Lab. Sistemas", "Simulado ENEM", "Orientação TCC/PI", "Estudo Orientado", "Eletiva"],
-      ["14h40 - 16h20", "Desenv. Mobile", "Prática Profissional", "Orientação TCC/PI", "Redação", "Tutoria"]
-    ]
-  }
-};
-
-const botoesTurma = document.querySelectorAll(".btn-turma");
-const tituloTurmaEl = document.getElementById("titulo-turma");
-const corpoHorariosEl = document.getElementById("corpo-horarios");
-
-function renderizarHorarios(chaveTurma) {
-  const dados = HORARIOS_TURMAS[chaveTurma];
-  if (!dados) return;
-
-  tituloTurmaEl.textContent = dados.titulo;
-  corpoHorariosEl.innerHTML = dados.linhas
-    .map((linha) => {
-      const ehIntervalo = linha[1] === "Intervalo" || linha[1].includes("Almoço");
-      return `
-        <tr class="${ehIntervalo ? "linha-intervalo" : ""}">
-          ${linha.map((celula) => `<td>${escaparHTML(celula)}</td>`).join("")}
-        </tr>
-      `;
-    })
-    .join("");
-}
-
-botoesTurma.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    botoesTurma.forEach((b) => b.classList.remove("ativo"));
-    btn.classList.add("ativo");
-    renderizarHorarios(btn.dataset.turma);
-  });
-});
-
-// 5. NOTÍCIAS ESCOLARES
-const NOTICIAS = [
-  {
-    id: 1,
-    categoria: "Curso Técnico",
-    data: "09/12/2026",
-    titulo: "Apresentação do Projeto Integrador em Desenvolvimento de Sistemas",
-    resumo: "Estudantes do Ensino Médio Técnico apresentam sites e soluções digitais desenvolvidos com IA, GitHub e Vercel.",
-    conteudo:
-      "Os estudantes do Curso Técnico em Desenvolvimento de Sistemas do CETI Verônica Celestina Dias apresentam nesta semana seus Projetos Integradores.\n\nSob orientação do professor Djalma, os projetos unem criatividade, resolução de problemas reais da comunidade escolar e publicação profissional na nuvem usando Google AI Studio, GitHub e Vercel."
-  },
-  {
-    id: 2,
-    categoria: "Eventos",
-    data: "04/12/2026",
-    titulo: "Semana de Conscientização e Combate ao Bullying na Escola",
-    resumo: "Palestras, rodas de conversa e lançamento do Canal Seguro online reforçam a cultura de paz entre os alunos.",
-    conteudo:
-      "Com o tema 'Respeito é o Nosso Código', toda a comunidade do CETI Verônica Celestina Dias participou de atividades educativas sobre empatia, convivência saudável e prevenção ao cyberbullying.\n\nAgora, qualquer estudante também pode utilizar o Canal Seguro disponível aqui no site para pedir orientação ou relatar situações de forma anônima."
-  },
-  {
-    id: 3,
-    categoria: "Avisos",
-    data: "01/12/2026",
-    titulo: "Biblioteca Digital ganha novos materiais gratuitos para o ENEM",
-    resumo: "Acervo online recebe apostilas de redação, literatura brasileira e matemática básica para acesso pelo celular.",
-    conteudo:
-      "A Biblioteca Digital escolar foi atualizada com novos guias de estudo para o ENEM e obras clássicas da literatura brasileira em domínio público.\n\nOs materiais podem ser consultados a qualquer hora pelo computador ou smartphone diretamente na seção Biblioteca Digital deste portal."
-  },
-  {
-    id: 4,
-    categoria: "Eventos",
-    data: "25/11/2026",
-    titulo: "Jogos Interclasses e Mostra Cultural movimentam Campo Alegre do Fidalgo",
-    resumo: "Torneios esportivos, apresentações artísticas e trabalhos científicos integraram turmas dos três anos.",
-    conteudo:
-      "A quadra e o pátio da escola receberam estudantes, professores e famílias em um dia especial de esporte, arte e conhecimento científico.\n\nO evento fortaleceu o espírito de equipe e o protagonismo juvenil dos alunos da Unidade Escolar Verônica Celestina Dias."
-  }
-];
-
-const gridNoticias = document.getElementById("grid-noticias");
-const botoesFiltroNoticia = document.querySelectorAll(".btn-filtro");
-let categoriaNoticiaAtual = "Todas";
-
-function renderizarNoticias() {
-  const filtradas = NOTICIAS.filter(
-    (n) => categoriaNoticiaAtual === "Todas" || n.categoria === categoriaNoticiaAtual
-  );
-
-  gridNoticias.innerHTML = filtradas
-    .map(
-      (n) => `
-      <article class="card-noticia">
-        <div>
-          <div class="noticia-meta">
-            <span class="noticia-cat">${escaparHTML(n.categoria)}</span>
-            <span>${escaparHTML(n.data)}</span>
-          </div>
-          <h3>${escaparHTML(n.titulo)}</h3>
-          <p>${escaparHTML(n.resumo)}</p>
-        </div>
-        <button class="btn-noticia" type="button" onclick="abrirNoticia(${n.id})">
-          Ler notícia completa →
-        </button>
-      </article>
-    `
-    )
-    .join("");
-}
-
-window.abrirNoticia = function (id) {
-  const noticia = NOTICIAS.find((n) => n.id === id);
-  if (!noticia) return;
-  abrirModal({
-    tag: noticia.categoria,
-    titulo: noticia.titulo,
-    meta: `Publicado em ${noticia.data} • CETI Verônica Celestina Dias`,
-    corpo: noticia.conteudo,
-    link: null
-  });
-};
-
-botoesFiltroNoticia.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    botoesFiltroNoticia.forEach((b) => b.classList.remove("ativo"));
-    btn.classList.add("ativo");
-    categoriaNoticiaAtual = btn.dataset.categoria;
-    renderizarNoticias();
-  });
-});
-
-// 6. BIBLIOTECA DIGITAL
-const LIVROS = [
-  {
-    id: 1,
-    titulo: "Introdução ao Desenvolvimento Web (HTML, CSS e JS)",
-    autor: "MDN Web Docs / Apoio DS",
-    categoria: "Desenvolvimento de Sistemas",
-    descricao: "Guia completo para aprender estruturação HTML5, design responsivo com CSS3 e interatividade em JavaScript.",
-    resumo: "Material indicado para estudantes do Ensino Médio Técnico em Desenvolvimento de Sistemas. Explica desde a criação da primeira página HTML até Flexbox, Grid Layout, manipulação do DOM e boas práticas de publicação web.",
-    link: "https://developer.mozilla.org/pt-BR/docs/Learn"
-  },
-  {
-    id: 2,
-    titulo: "Lógica de Programação e Algoritmos",
-    autor: "Guia Aberto de Programação",
-    categoria: "Desenvolvimento de Sistemas",
-    descricao: "Variáveis, estruturas condicionais, laços de repetição, vetores e funções explicados passo a passo.",
-    resumo: "Conteúdo fundamental para desenvolver o pensamento computacional e construir aplicações web organizadas em JavaScript e outras linguagens.",
-    link: "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide"
-  },
-  {
-    id: 3,
-    titulo: "Dom Casmurro",
-    autor: "Machado de Assis",
-    categoria: "Literatura Brasileira",
-    descricao: "Um dos maiores clássicos da literatura nacional, obra em domínio público essencial para o ENEM.",
-    resumo: "Narrado por Bento Santiago, o romance retrata sua juventude, o amor por Capitu e os conflitos psicológicos que atravessam a obra. Leitura indispensável para compreender o Realismo no Brasil.",
-    link: "http://www.dominiopublico.gov.br/pesquisa/DetalheObraForm.do?select_action=&co_obra=2077"
-  },
-  {
-    id: 4,
-    titulo: "Memórias Póstumas de Brás Cubas",
-    autor: "Machado de Assis",
-    categoria: "Literatura Brasileira",
-    descricao: "Obra inovadora e irônica que marca o início do Realismo na literatura brasileira.",
-    resumo: "Escrito sob a perspectiva de um 'defunto autor', o livro faz uma crítica bem-humorada e profunda à sociedade brasileira do século XIX. Disponível gratuitamente em domínio público.",
-    link: "http://www.dominiopublico.gov.br/pesquisa/DetalheObraForm.do?select_action=&co_obra=2087"
-  },
-  {
-    id: 5,
-    titulo: "O Cortiço",
-    autor: "Aluísio Azevedo",
-    categoria: "Literatura Brasileira",
-    descricao: "Romance naturalista que retrata a vida coletiva e as desigualdades sociais no Brasil.",
-    resumo: "Obra de grande valor histórico e literário frequentemente cobrada em vestibulares e usada como repertório sociocultural em redações.",
-    link: "http://www.dominiopublico.gov.br/pesquisa/DetalheObraForm.do?select_action=&co_obra=1837"
-  },
-  {
-    id: 6,
-    titulo: "Cartilha do Participante — Redação ENEM",
-    autor: "INEP / Ministério da Educação",
-    categoria: "ENEM e Redação",
-    descricao: "Manual oficial com as 5 competências da redação do ENEM e exemplos de textos nota 1000.",
-    resumo: "Guia essencial para entender exatamente como a banca avalia a tese, a argumentação, a coesão textual e a proposta de intervenção respeitando os direitos humanos.",
-    link: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem"
-  },
-  {
-    id: 7,
-    titulo: "Apostilas de Matemática — Portal da OBMEP",
-    autor: "IMPA / OBMEP",
-    categoria: "Matemática e Ciências",
-    descricao: "Material gratuito com teoria e exercícios resolvidos de funções, geometria, probabilidade e lógica.",
-    resumo: "Coleção completa de apostilas e videoaulas gratuitas voltadas para estudantes do Ensino Médio que desejam reforçar a base matemática e se preparar para olimpíadas e ENEM.",
-    link: "https://portaldaobmep.impa.br/"
-  },
-  {
-    id: 8,
-    titulo: "Acervo Educacional Aberto eduCAPES",
-    autor: "CAPES / MEC",
-    categoria: "Matemática e Ciências",
-    descricao: "Repositório público com livros digitais de Biologia, Física, Química, História e Geografia.",
-    resumo: "Plataforma oficial com milhares de objetos educacionais gratuitos para pesquisa escolar, trabalhos interdisciplinares e preparação para provas.",
-    link: "https://educapes.capes.gov.br/"
-  }
-];
-
-const gridLivros = document.getElementById("grid-livros");
-const buscaLivro = document.getElementById("busca-livro");
-const filtroLivro = document.getElementById("filtro-livro");
-const contadorLivros = document.getElementById("contador-livros");
-
-function renderizarLivros() {
-  const termo = buscaLivro.value.trim().toLowerCase();
-  const categoria = filtroLivro.value;
-
-  const filtrados = LIVROS.filter((livro) => {
-    const bateBusca =
-      livro.titulo.toLowerCase().includes(termo) ||
-      livro.autor.toLowerCase().includes(termo) ||
-      livro.descricao.toLowerCase().includes(termo);
-    const bateCat = categoria === "Todos" || livro.categoria === categoria;
-    return bateBusca && bateCat;
-  });
-
-  contadorLivros.textContent = `Exibindo ${filtrados.length} de ${LIVROS.length} materiais disponíveis.`;
-
-  if (filtrados.length === 0) {
-    gridLivros.innerHTML = `<p>Nenhum material encontrado com os filtros selecionados.</p>`;
-    return;
-  }
-
-  gridLivros.innerHTML = filtrados
-    .map(
-      (livro) => `
-      <article class="card-livro">
-        <div>
-          <span class="tag-livro">${escaparHTML(livro.categoria)}</span>
-          <h3>${escaparHTML(livro.titulo)}</h3>
-          <p class="autor-livro">${escaparHTML(livro.autor)}</p>
-          <p class="desc-livro">${escaparHTML(livro.descricao)}</p>
-        </div>
-        <button class="btn btn-primario" type="button" onclick="abrirLivro(${livro.id})">
-          📖 Ver Detalhes / Acessar
-        </button>
-      </article>
-    `
-    )
-    .join("");
-}
-
-window.abrirLivro = function (id) {
-  const livro = LIVROS.find((l) => l.id === id);
-  if (!livro) return;
-  abrirModal({
-    tag: livro.categoria,
-    titulo: livro.titulo,
-    meta: `Autor / Fonte: ${livro.autor}`,
-    corpo: livro.resumo,
-    link: livro.link
-  });
-};
-
-buscaLivro.addEventListener("input", renderizarLivros);
-filtroLivro.addEventListener("change", renderizarLivros);
-
-// 7. CANAL SEGURO DE COMBATE AO BULLYING
-const checkboxAnonimo = document.getElementById("anonimo");
-const campoNomeRelato = document.getElementById("campo-nome-relato");
-const formBullying = document.getElementById("form-bullying");
-const respostaProtocolo = document.getElementById("resposta-protocolo");
-
-checkboxAnonimo.addEventListener("change", () => {
-  campoNomeRelato.style.display = checkboxAnonimo.checked ? "none" : "block";
-});
-
-formBullying.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const protocolo = "CETI-" + Math.floor(100000 + Math.random() * 900000);
-
-  const novoRelato = {
-    protocolo,
-    anonimo: checkboxAnonimo.checked,
-    nome: checkboxAnonimo.checked ? "Anônimo" : (document.getElementById("nome-aluno").value.trim() || "Não informado"),
-    tipo: document.getElementById("tipo-bullying").value,
-    local: document.getElementById("local-ocorrencia").value.trim(),
-    relato: document.getElementById("relato").value.trim(),
-    data: new Date().toLocaleString("pt-BR")
-  };
-
-  const salvos = JSON.parse(localStorage.getItem("ceti_relatos_bullying_v1") || "[]");
-  salvos.unshift(novoRelato);
-  localStorage.setItem("ceti_relatos_bullying_v1", JSON.stringify(salvos));
-
-  respostaProtocolo.style.display = "block";
-  respostaProtocolo.innerHTML = `
-    <strong>✅ Relato registrado com segurança!</strong><br />
-    Protocolo: <strong>${escaparHTML(protocolo)}</strong><br />
-    A equipe escolar agradece sua confiança. Você não está sozinho(a).
-  `;
-
-  formBullying.reset();
-  checkboxAnonimo.checked = true;
-  campoNomeRelato.style.display = "none";
-  mostrarToast("Relato seguro registrado!");
-});
-
-// 8. FORMULÁRIO DE CONTATO
-const formContato = document.getElementById("form-contato");
-const respostaContato = document.getElementById("resposta-contato");
-
-formContato.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const nome = document.getElementById("contato-nome").value.trim();
-  const assunto = document.getElementById("contato-assunto").value;
-
-  const mensagens = JSON.parse(localStorage.getItem("ceti_mensagens_contato_v1") || "[]");
-  mensagens.unshift({
-    nome,
-    contato: document.getElementById("contato-email").value.trim(),
-    assunto,
-    mensagem: document.getElementById("contato-mensagem").value.trim(),
-    data: new Date().toLocaleString("pt-BR")
-  });
-  localStorage.setItem("ceti_mensagens_contato_v1", JSON.stringify(mensagens));
-
-  respostaContato.style.display = "block";
-  respostaContato.innerHTML = `
-    <strong>📩 Mensagem enviada com sucesso, ${escaparHTML(nome)}!</strong><br />
-    Assunto: <em>${escaparHTML(assunto)}</em>. Nossa secretaria responderá em breve.
-  `;
-
-  formContato.reset();
-  mostrarToast("Mensagem enviada para a escola!");
-});
-
-// INICIALIZAÇÃO
-renderizarHorarios("1ano");
-renderizarNoticias();
-renderizarLivros();
+  
