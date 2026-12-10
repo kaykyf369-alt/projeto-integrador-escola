@@ -83,49 +83,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") fecharModal();
 });
 
-// 4. HORÁRIO DAS AULAS
-const HORARIOS_TURMAS = {
-  "1ano": {
-    titulo: "1º Ano — Ensino Médio + Técnico em Desenvolvimento de Sistemas",
-    linhas: [
-      ["07h30 - 08h20", "Português", "Matemática", "Lógica de Prog.", "História", "Inglês"],
-      ["08h20 - 09h10", "Português", "Matemática", "Lógica de Prog.", "Geografia", "Biologia"],
-      ["09h10 - 09h30", "Intervalo", "Intervalo", "Intervalo", "Intervalo", "Intervalo"],
-      ["09h30 - 10h20", "Física", "Química", "HTML e CSS", "Biologia", "Matemática"],
-      ["10h20 - 11h10", "Artes", "Sociologia", "HTML e CSS", "Filosofia", "Ed. Física"],
-      ["11h10 - 13h00", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso"],
-      ["13h00 - 14h40", "Sistemas Operac.", "Redação", "Projeto de Vida", "Banco de Dados", "Eletiva"],
-      ["14h40 - 16h20", "Informática Básica", "Estudo Orientado", "Prática de Lab.", "Estudo Orientado", "Clube Juvenil"]
-    ]
-  },
-  "2ano": {
-    titulo: "2º Ano — Ensino Médio + Técnico em Desenvolvimento de Sistemas",
-    linhas: [
-      ["07h30 - 08h20", "Matemática", "Português", "JavaScript", "Física", "Química"],
-      ["08h20 - 09h10", "Matemática", "Redação", "JavaScript", "História", "Geografia"],
-      ["09h10 - 09h30", "Intervalo", "Intervalo", "Intervalo", "Intervalo", "Intervalo"],
-      ["09h30 - 10h20", "Banco de Dados", "Biologia", "Desenv. Web", "Inglês", "Português"],
-      ["10h20 - 11h10", "Banco de Dados", "Filosofia", "Desenv. Web", "Sociologia", "Ed. Física"],
-      ["11h10 - 13h00", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso"],
-      ["13h00 - 14h40", "Eng. de Software", "Prática de Lab.", "Projeto Integrador", "Matemática ENEM", "Eletiva"],
-      ["14h40 - 16h20", "Estudo Orientado", "Projeto Integrador", "Redes de Comp.", "Redação ENEM", "Clube Juvenil"]
-    ]
-  },
-  "3ano": {
-    titulo: "3º Ano — Ensino Médio + Técnico em Desenvolvimento de Sistemas",
-    linhas: [
-      ["07h30 - 08h20", "Português / ENEM", "Matemática / ENEM", "Projeto Integrador", "Química", "Física"],
-      ["08h20 - 09h10", "Redação Nota 1000", "Matemática / ENEM", "Projeto Integrador", "Biologia", "História"],
-      ["09h10 - 09h30", "Intervalo", "Intervalo", "Intervalo", "Intervalo", "Intervalo"],
-      ["09h30 - 10h20", "Programação Web", "Geografia", "APIs e Nuvem", "Inglês", "Sociologia"],
-      ["10h20 - 11h10", "Programação Web", "Filosofia", "GitHub e Deploy", "Ed. Física", "Revisão ENEM"],
-      ["11h10 - 13h00", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso", "Almoço / Descanso"],
-      ["13h00 - 14h40", "Lab. Sistemas", "Simulado ENEM", "Orientação TCC/PI", "Estudo Orientado", "Eletiva"],
-      ["14h40 - 16h20", "Desenv. Mobile", "Prática Profissional", "Orientação TCC/PI", "Redação", "Tutoria"]
-    ]
-  }
-};
-
 const botoesTurma = document.querySelectorAll(".btn-turma");
 const tituloTurmaEl = document.getElementById("titulo-turma");
 const corpoHorariosEl = document.getElementById("corpo-horarios");
